@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: quick-notes-reader
+    buildCommand: mkdir -p public && cp index.html style.css app.js electrochemistry-data.js Kalam-Regular.ttf Kalam-Bold.ttf public/
+    staticPublishPath: ./public

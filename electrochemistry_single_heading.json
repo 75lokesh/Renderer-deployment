@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0.0",
+  "document_type": "quick_notes",
+  "metadata": {
+    "platform": "yolearn.ai",
+    "grade": null,
+    "board": null,
+    "subject": "Chemistry",
+    "book_name": null,
+    "chapter_number": null,
+    "chapter_name": "Electrochemistry",
+    "language": "en"
+  },
+  "design": {
+    "theme": "kalam_turquoise",
+    "font_family": "Kalam",
+    "font_regular": "Kalam-Regular",
+    "font_bold": "Kalam-Bold",
+    "math_font_fallback": "Noto Sans Math",
+    "devanagari_font_fallback": "Noto Sans Devanagari",
+    "page_background": "#FAF8F3",
+    "primary_color": "#39D6CB",
+    "heading_color": "#103E43",
+    "topic_number_color": "#087F83",
+    "text_color": "#2F2D38",
+    "secondary_text_color": "#6E6A78",
+    "border_color": "#E9E3D9",
+    "formula_background": "#E5EEFB",
+    "formula_label_color": "#1756A3",
+    "concept_background": "#E4F2E9",
+    "concept_label_color": "#15803D",
+    "warning_background": "#FDECE7",
+    "warning_label_color": "#C2410C",
+    "example_background": "#EEE9FB",
+    "example_label_color": "#6D28B5",
+    "diagram_background": "#FFFFFF",
+    "formula_colors": {
+      "blue": "#1756A3",
+      "purple": "#6D28B5",
+      "magenta": "#A13D78",
+      "teal": "#087F83"
+    },
+    "typography": {
+      "chapter_heading_pt": 26,
+      "chapter_label_pt": 10,
+      "introduction_pt": 13,
+      "topic_heading_pt": 20,
+      "topic_number_pt": 15,
+      "concept_pt": 13,
+      "formula_pt": 16,
+      "formula_description_pt": 12,
+      "card_label_pt": 11,
+      "caption_pt": 11,
+      "footer_pt": 9,
+      "body_line_height": 1.5
+    },
+    "layout": {
+      "type": "continuous",
+      "page_size": "A4",
+      "main_heading_count": 1,
+      "repeat_chapter_heading": false,
+      "repeat_chapter_banner": false,
+      "repeat_introduction": false,
+      "show_running_header": false,
+      "show_page_title": false,
+      "automatic_pagination": true,
+      "show_footer": true,
+      "show_page_numbers": true,
+      "hide_empty_sections": true,
+      "responsive": true,
+      "keep_topic_heading_with_concept": true,
+      "keep_image_with_caption": true,
+      "keep_formula_with_description": true,
+      "page_margin_mm": 16,
+      "topic_gap_px": 16,
+      "block_gap_px": 8,
+      "card_padding_px": 14,
+      "card_radius_px": 12,
+      "banner_radius_px": 16
+    }
+  },
+  "chapter_heading": {
+    "label": "QUICK NOTES",
+    "title": "Electrochemistry"
+  },
+  "introduction": "Electrochemistry explores the conversion between chemical and electrical energy through redox reactions. It explains electrochemical cells, electrode potentials, ionic conductance and electrolysis, along with practical applications in batteries, fuel cells and corrosion prevention.",
+  "topics": [
+    {
+      "id": "topic_01",
+      "topic_number": "1",
+      "topic_name": "Electrochemical Cells",
+      "concept": "Electrochemical cells interconvert chemical and electrical energy. Galvanic cells generate electricity through spontaneous redox reactions, whereas electrolytic cells consume electricity to drive nonspontaneous reactions. An opposing voltage exceeding the cell potential can reverse the process.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_01_01",
+          "latex": "\\ce{Zn(s) + Cu^{2+}(aq) -> Zn^{2+}(aq) + Cu(s)}",
+          "plain_text": "Zn + Cu²⁺ → Zn²⁺ + Cu",
+          "description": "Daniell cell reaction",
+          "condition": "Standard cell potential: 1.10 V",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_02",
+      "topic_number": "2",
+      "topic_name": "Galvanic Cells",
+      "concept": "Galvanic cells contain two half-cells. Oxidation occurs at the negative anode and reduction at the positive cathode. Electrons travel through the external circuit from anode to cathode, while conventional current flows oppositely.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_02_01",
+          "latex": "\\ce{Zn(s) -> Zn^{2+}(aq) + 2e-}",
+          "plain_text": "Zn → Zn²⁺ + 2e⁻",
+          "description": "Anode oxidation",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_02_02",
+          "latex": "\\ce{Cu^{2+}(aq) + 2e- -> Cu(s)}",
+          "plain_text": "Cu²⁺ + 2e⁻ → Cu",
+          "description": "Cathode reduction",
+          "condition": null,
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_03",
+      "topic_number": "3",
+      "topic_name": "Salt Bridge and Cell Representation",
+      "concept": "A salt bridge permits ion migration between half-cells, maintaining electrical neutrality and completing the circuit. Cell notation places the anode on the left, cathode on the right and salt bridge between them.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_03_01",
+          "latex": "\\mathrm{Zn(s)}\\mid\\mathrm{Zn^{2+}(aq)}\\parallel\\mathrm{Cu^{2+}(aq)}\\mid\\mathrm{Cu(s)}",
+          "plain_text": "Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s)",
+          "description": "Daniell cell notation",
+          "condition": null,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_04",
+      "topic_number": "4",
+      "topic_name": "Electrode Potential and EMF",
+      "concept": "Electrode potential develops at the interface between an electrode and its electrolyte. Standard electrode potentials are expressed as reduction potentials under standard conditions. Cell emf is the potential difference measured when no current flows.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_04_01",
+          "latex": "E_{cell}=E_{cathode}-E_{anode}",
+          "plain_text": "Ecell = Ecathode − Eanode",
+          "description": "Cell emf using reduction potentials",
+          "condition": "Open circuit",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_05",
+      "topic_number": "5",
+      "topic_name": "Standard Hydrogen Electrode (SHE)",
+      "concept": "The standard hydrogen electrode provides a zero-potential reference for measuring other electrode potentials. It uses platinum coated with platinum black, hydrogen gas at one bar and an acidic solution of unit hydrogen ion activity.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_05_01",
+          "latex": "\\ce{H+(aq) + e- -> 1/2 H2(g)}",
+          "plain_text": "H⁺ + e⁻ → ½H₂",
+          "description": "Reference reduction reaction",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_05_02",
+          "latex": "E^\\circ_{SHE}=0\\,\\mathrm{V}",
+          "plain_text": "E°SHE = 0 V",
+          "description": "Assigned reference potential",
+          "condition": null,
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_06",
+      "topic_number": "6",
+      "topic_name": "Interpreting Electrode Potentials",
+      "concept": "More positive standard reduction potentials indicate stronger oxidizing species, whereas more negative values indicate stronger reducing species in their reduced forms. Inert platinum and gold electrodes provide electron transfer surfaces without participating in reactions.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_06_01",
+          "latex": "E^\\circ_{\\mathrm{Cu^{2+}/Cu}}=+0.34\\,\\mathrm{V}",
+          "plain_text": "E°(Cu²⁺/Cu) = +0.34 V",
+          "description": "Copper reduction potential",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_06_02",
+          "latex": "E^\\circ_{\\mathrm{Zn^{2+}/Zn}}=-0.76\\,\\mathrm{V}",
+          "plain_text": "E°(Zn²⁺/Zn) = −0.76 V",
+          "description": "Zinc reduction potential",
+          "condition": null,
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_07",
+      "topic_number": "7",
+      "topic_name": "Nernst Equation",
+      "concept": "The Nernst equation calculates electrode and cell potentials under nonstandard conditions. It relates potential to temperature, transferred electrons and the reaction quotient. Concentration changes alter the quotient and therefore the voltage produced by a cell.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_07_01",
+          "latex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+          "plain_text": "E = E° − (RT/nF) ln Q",
+          "description": "General Nernst equation; R gas constant, T temperature, n electrons, F Faraday constant",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_07_02",
+          "latex": "Q=\\frac{[C]^c[D]^d}{[A]^a[B]^b}",
+          "plain_text": "Q = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ",
+          "description": "Reaction quotient for aA + bB → cC + dD",
+          "condition": "Concentration approximation; omit pure solids and liquids",
+          "color": "purple"
+        },
+        {
+          "id": "formula_07_03",
+          "latex": "E=E^\\circ-\\frac{0.059}{n}\\log Q",
+          "plain_text": "E = E° − (0.059/n) log Q",
+          "description": "Simplified equation",
+          "condition": "298 K",
+          "color": "magenta"
+        },
+        {
+          "id": "formula_07_04",
+          "latex": "E=E^\\circ-\\frac{RT}{nF}\\ln\\frac{1}{[M^{n+}]}",
+          "plain_text": "E = E° − (RT/nF) ln(1/[Mⁿ⁺])",
+          "description": "Metal ion reduction half-cell",
+          "condition": "Pure solid metal",
+          "color": "teal"
+        }
+      ]
+    },
+    {
+      "id": "topic_08",
+      "topic_number": "8",
+      "topic_name": "Equilibrium Constant",
+      "concept": "At equilibrium, the net cell reaction stops and cell potential becomes zero. Substituting these conditions into the Nernst equation relates standard cell potential to the equilibrium constant, allowing equilibrium constants to be calculated electrochemically.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_08_01",
+          "latex": "E^\\circ_{cell}=\\frac{2.303RT}{nF}\\log K",
+          "plain_text": "E°cell = (2.303RT/nF) log K",
+          "description": "Equilibrium relationship",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_08_02",
+          "latex": "E^\\circ_{cell}=\\frac{0.059}{n}\\log K",
+          "plain_text": "E°cell = (0.059/n) log K",
+          "description": "Simplified relationship",
+          "condition": "298 K",
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_09",
+      "topic_number": "9",
+      "topic_name": "Gibbs Energy and Cell Potential",
+      "concept": "The decrease in Gibbs energy equals the maximum useful electrical work available from a reversible galvanic cell. A positive cell potential corresponds to negative reaction Gibbs energy, indicating a spontaneous reaction under those conditions.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_09_01",
+          "latex": "\\Delta_rG=-nFE_{cell}",
+          "plain_text": "ΔrG = −nFEcell",
+          "description": "Reaction Gibbs energy",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_09_02",
+          "latex": "\\Delta_rG^\\circ=-nFE^\\circ_{cell}=-RT\\ln K",
+          "plain_text": "ΔrG° = −nFE°cell = −RT ln K",
+          "description": "Standard Gibbs energy",
+          "condition": null,
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_10",
+      "topic_number": "10",
+      "topic_name": "Resistance and Conductivity",
+      "concept": "Resistance opposes current flow and depends on conductor length and cross-sectional area. Resistivity is a material property, whereas conductance measures ease of current flow. Conductivity is the reciprocal of resistivity and characterizes electrical conduction.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_10_01",
+          "latex": "R=\\rho\\frac{l}{A}",
+          "plain_text": "R = ρl/A",
+          "description": "Resistance (Ω); resistivity (Ω m)",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_10_02",
+          "latex": "G=\\frac1R=\\kappa\\frac{A}{l}",
+          "plain_text": "G = 1/R = κA/l",
+          "description": "Conductance (S)",
+          "condition": null,
+          "color": "purple"
+        },
+        {
+          "id": "formula_10_03",
+          "latex": "\\kappa=\\frac1\\rho",
+          "plain_text": "κ = 1/ρ",
+          "description": "Conductivity (S m⁻¹)",
+          "condition": null,
+          "color": "magenta"
+        }
+      ]
+    },
+    {
+      "id": "topic_11",
+      "topic_number": "11",
+      "topic_name": "Electronic and Ionic Conductance",
+      "concept": "Metals conduct through electrons, while electrolytes conduct through moving ions. Ionic conduction depends on electrolyte concentration, ion size, solvation, solvent viscosity and temperature. Increasing temperature generally improves ionic conduction but reduces metallic conduction.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_12",
+      "topic_number": "12",
+      "topic_name": "Conducting Polymers",
+      "concept": "Certain organic polymers, including iodine doped polyacetylene, polyaniline and polypyrrole, exhibit electrical conductivity. Their low weight and flexibility make them useful for lightweight batteries and flexible electronics. Their discovery received the 2000 Chemistry Nobel Prize.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_13",
+      "topic_number": "13",
+      "topic_name": "Measurement of Conductivity",
+      "concept": "Conductivity cells use platinum electrodes of known geometry and alternating current to avoid changing electrolyte composition. Resistance is measured using a bridge, while calibration with a solution of known conductivity determines the cell constant.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_13_01",
+          "latex": "G^*=\\frac{l}{A}=R\\kappa",
+          "plain_text": "G* = l/A = Rκ",
+          "description": "Cell constant",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_13_02",
+          "latex": "\\kappa=\\frac{G^*}{R}",
+          "plain_text": "κ = G*/R",
+          "description": "Conductivity from resistance",
+          "condition": null,
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_14",
+      "topic_number": "14",
+      "topic_name": "Molar Conductivity",
+      "concept": "Molar conductivity represents the conductance associated with one mole of dissolved electrolyte. It relates solution conductivity to molar concentration and allows comparison of different electrolytes, provided concentration and conductivity are expressed in consistent units.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_14_01",
+          "latex": "\\Lambda_m=\\frac{\\kappa}{c}",
+          "plain_text": "Λm = κ/c",
+          "description": "Molar conductivity (S m² mol⁻¹)",
+          "condition": "c in mol m⁻³; κ in S m⁻¹",
+          "color": "blue"
+        },
+        {
+          "id": "formula_14_02",
+          "latex": "\\Lambda_m=\\frac{1000\\kappa}{c}",
+          "plain_text": "Λm = 1000κ/c",
+          "description": "Molar conductivity (S cm² mol⁻¹)",
+          "condition": "c in mol L⁻¹; κ in S cm⁻¹",
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_15",
+      "topic_number": "15",
+      "topic_name": "Effect of Dilution",
+      "concept": "Conductivity decreases on dilution because fewer ions occupy each unit volume. Molar conductivity increases as ionic interactions decrease and, for weak electrolytes, dissociation increases. Its value at infinite dilution is called limiting molar conductivity.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_16",
+      "topic_number": "16",
+      "topic_name": "Strong Electrolytes",
+      "concept": "Strong electrolytes show a gradual rise in molar conductivity upon dilution because interionic interactions decrease. Their limiting molar conductivity can be obtained by extrapolating a graph of molar conductivity against square root of concentration.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_16_01",
+          "latex": "\\Lambda_m=\\Lambda_m^\\circ-A\\sqrt c",
+          "plain_text": "Λm = Λm° − A√c",
+          "description": "Concentration dependence",
+          "condition": "Dilute strong electrolytes",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_17",
+      "topic_number": "17",
+      "topic_name": "Kohlrausch Law",
+      "concept": "At infinite dilution, each ion contributes independently to the limiting molar conductivity of an electrolyte. Kohlrausch law adds the contributions of constituent cations and anions, enabling calculation of limiting conductivity for weak electrolytes.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_17_01",
+          "latex": "\\Lambda_m^\\circ=\\nu_+\\lambda_+^\\circ+\\nu_-\\lambda_-^\\circ",
+          "plain_text": "Λm° = ν₊λ₊° + ν₋λ₋°",
+          "description": "Sum of individual ionic contributions",
+          "condition": null,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_18",
+      "topic_number": "18",
+      "topic_name": "Weak Electrolytes",
+      "concept": "Weak electrolytes dissociate increasingly upon dilution, producing a steep rise in molar conductivity. Their limiting value cannot be reliably obtained by direct extrapolation. Kohlrausch law helps determine dissociation degree and the acid dissociation constant.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_18_01",
+          "latex": "\\alpha=\\frac{\\Lambda_m}{\\Lambda_m^\\circ}",
+          "plain_text": "α = Λm/Λm°",
+          "description": "Degree of dissociation",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_18_02",
+          "latex": "K_a=\\frac{c\\alpha^2}{1-\\alpha}=\\frac{c\\Lambda_m^2}{\\Lambda_m^\\circ(\\Lambda_m^\\circ-\\Lambda_m)}",
+          "plain_text": "Ka = cα²/(1−α)",
+          "description": "Acid dissociation constant",
+          "condition": "Weak monoprotic acid",
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_19",
+      "topic_number": "19",
+      "topic_name": "Electrolytic Cells",
+      "concept": "Electrolytic cells use an external voltage to drive nonspontaneous chemical reactions. Oxidation occurs at the anode and reduction at the cathode. Applications include metal extraction, purification, electroplating and industrial production of chemical substances.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_20",
+      "topic_number": "20",
+      "topic_name": "Faraday Laws of Electrolysis",
+      "concept": "Faraday’s first law states that deposited mass is proportional to charge passed. His second law states that equal charges liberate masses proportional to chemical equivalent weights. Electron stoichiometry determines the quantity of product formed.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_20_01",
+          "latex": "Q=It",
+          "plain_text": "Q = It",
+          "description": "Charge in coulombs",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_20_02",
+          "latex": "F\\approx 96500\\,\\mathrm{C\\,mol^{-1}}",
+          "plain_text": "F ≈ 96500 C mol⁻¹",
+          "description": "Charge per mole of electrons",
+          "condition": null,
+          "color": "purple"
+        },
+        {
+          "id": "formula_20_03",
+          "latex": "m=\\frac{MQ}{nF}",
+          "plain_text": "m = MQ/(nF)",
+          "description": "Deposited mass; M molar mass, n electrons per ion",
+          "condition": null,
+          "color": "magenta"
+        }
+      ]
+    },
+    {
+      "id": "topic_21",
+      "topic_number": "21",
+      "topic_name": "Products of Electrolysis",
+      "concept": "Electrolysis products depend on electrolyte composition, electrode material, competing electrode potentials and overpotential. Aqueous solutions introduce competition from water, unlike molten salts. Overpotential can alter which thermodynamically possible reaction occurs at an electrode.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_22",
+      "topic_number": "22",
+      "topic_name": "Electrolysis of Sodium Chloride and Sulfuric Acid",
+      "concept": "Molten sodium chloride produces sodium and chlorine, whereas aqueous brine with inert electrodes produces hydrogen and, under suitable conditions, chlorine. Dilute sulfuric acid yields hydrogen and oxygen; concentrated acid can yield persulfate at the anode.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_23",
+      "topic_number": "23",
+      "topic_name": "Primary Batteries and Dry Cell",
+      "concept": "Primary batteries are not designed for recharging. The dry cell contains a zinc container as anode, graphite surrounded by manganese dioxide and carbon as cathode assembly, and moist ammonium chloride and zinc chloride electrolyte.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_23_01",
+          "latex": "\\ce{Zn -> Zn^{2+} + 2e-}",
+          "plain_text": "Zn → Zn²⁺ + 2e⁻",
+          "description": "Dry cell anode reaction",
+          "condition": "Approximately 1.5 V",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_24",
+      "topic_number": "24",
+      "topic_name": "Mercury Cell",
+      "concept": "The mercury cell uses zinc mercury amalgam as anode, mercury oxide with carbon as cathode, and potassium hydroxide with zinc oxide electrolyte. Its approximately constant voltage suits low current devices such as watches.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_24_01",
+          "latex": "\\ce{Zn(Hg) + 2OH- -> ZnO(s) + H2O + 2e-}",
+          "plain_text": "Zn(Hg) + 2OH⁻ → ZnO + H₂O + 2e⁻",
+          "description": "Anode",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_24_02",
+          "latex": "\\ce{HgO + H2O + 2e- -> Hg(l) + 2OH-}",
+          "plain_text": "HgO + H₂O + 2e⁻ → Hg + 2OH⁻",
+          "description": "Cathode",
+          "condition": "Approximately 1.35 V",
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "id": "topic_25",
+      "topic_number": "25",
+      "topic_name": "Secondary Batteries and Lead Storage Cell",
+      "concept": "Secondary batteries can be recharged by reversing the discharge reaction. The lead storage battery uses lead and lead dioxide electrodes with sulfuric acid electrolyte. It supplies electrical energy for automobiles and inverters during discharge.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_25_01",
+          "latex": "\\ce{Pb + SO4^{2-} -> PbSO4 + 2e-}",
+          "plain_text": "Pb + SO₄²⁻ → PbSO₄ + 2e⁻",
+          "description": "Anode",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_25_02",
+          "latex": "\\ce{PbO2 + SO4^{2-} + 4H+ + 2e- -> PbSO4 + 2H2O}",
+          "plain_text": "PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O",
+          "description": "Cathode",
+          "condition": null,
+          "color": "purple"
+        },
+        {
+          "id": "formula_25_03",
+          "latex": "\\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}",
+          "plain_text": "Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O",
+          "description": "Overall discharge",
+          "condition": null,
+          "color": "magenta"
+        }
+      ]
+    },
+    {
+      "id": "topic_26",
+      "topic_number": "26",
+      "topic_name": "Nickel Cadmium Cell",
+      "concept": "The nickel cadmium cell is another rechargeable battery. Compared with lead storage batteries, it has a longer service life but is more expensive. During discharge, cadmium is oxidized while the nickel compound is reduced.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_26_01",
+          "latex": "\\ce{Cd + 2Ni(OH)3 -> CdO + 2Ni(OH)2 + H2O}",
+          "plain_text": "Cd + 2Ni(OH)₃ → CdO + 2Ni(OH)₂ + H₂O",
+          "description": "Overall discharge as represented in source",
+          "condition": null,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "topic_27",
+      "topic_number": "27",
+      "topic_name": "Fuel Cells",
+      "concept": "Fuel cells directly convert chemical energy from continuously supplied fuels into electrical energy. Hydrogen oxygen fuel cells use porous catalytic electrodes and alkaline electrolyte, producing water. They can operate continuously while reactants are supplied.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_27_01",
+          "latex": "\\ce{2H2 + 4OH- -> 4H2O + 4e-}",
+          "plain_text": "2H₂ + 4OH⁻ → 4H₂O + 4e⁻",
+          "description": "Anode",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_27_02",
+          "latex": "\\ce{O2 + 2H2O + 4e- -> 4OH-}",
+          "plain_text": "O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+          "description": "Cathode",
+          "condition": null,
+          "color": "purple"
+        },
+        {
+          "id": "formula_27_03",
+          "latex": "\\ce{2H2 + O2 -> 2H2O}",
+          "plain_text": "2H₂ + O₂ → 2H₂O",
+          "description": "Overall reaction",
+          "condition": null,
+          "color": "magenta"
+        }
+      ]
+    },
+    {
+      "id": "topic_28",
+      "topic_number": "28",
+      "topic_name": "Corrosion and Rusting",
+      "concept": "Corrosion gradually damages metals through reactions with their surroundings. During rusting, tiny galvanic regions form on iron surfaces. Iron undergoes oxidation, oxygen undergoes reduction, and subsequent oxidation of iron ions produces hydrated ferric oxide.",
+      "images": [],
+      "formulas": [
+        {
+          "id": "formula_28_01",
+          "latex": "\\ce{2Fe -> 2Fe^{2+} + 4e-}",
+          "plain_text": "2Fe → 2Fe²⁺ + 4e⁻",
+          "description": "Anodic oxidation",
+          "condition": null,
+          "color": "blue"
+        },
+        {
+          "id": "formula_28_02",
+          "latex": "\\ce{O2 + 4H+ + 4e- -> 2H2O}",
+          "plain_text": "O₂ + 4H⁺ + 4e⁻ → 2H₂O",
+          "description": "Cathodic reduction in acidic medium",
+          "condition": null,
+          "color": "purple"
+        },
+        {
+          "id": "formula_28_03",
+          "latex": "\\ce{2Fe + O2 + 4H+ -> 2Fe^{2+} + 2H2O}",
+          "plain_text": "2Fe + O₂ + 4H⁺ → 2Fe²⁺ + 2H₂O",
+          "description": "Overall initial reaction",
+          "condition": null,
+          "color": "magenta"
+        },
+        {
+          "id": "formula_28_04",
+          "latex": "\\mathrm{Fe_2O_3\\cdot xH_2O}",
+          "plain_text": "Fe₂O₃·xH₂O",
+          "description": "Rust composition",
+          "condition": null,
+          "color": "teal"
+        }
+      ]
+    },
+    {
+      "id": "topic_29",
+      "topic_number": "29",
+      "topic_name": "Prevention of Corrosion",
+      "concept": "Corrosion can be reduced by painting, oiling or greasing metal surfaces to block atmospheric contact. Metallic coatings provide additional protection. Sacrificial protection connects iron to a more reactive metal such as zinc or magnesium.",
+      "images": [],
+      "formulas": []
+    },
+    {
+      "id": "topic_30",
+      "topic_number": "30",
+      "topic_name": "Hydrogen Economy",
+      "concept": "The hydrogen economy aims to reduce reliance on fossil fuels by using hydrogen as an energy carrier. Renewable electricity can produce hydrogen through electrolysis, while fuel cells convert hydrogen and oxygen into electricity and water.",
+      "images": [],
+      "formulas": []
+    }
+  ],
+  "validation": {
+    "missing_topics": [],
+    "missing_assets": [],
+    "warnings": [
+      "Grade, board, book and chapter number were not explicitly supplied; left null. Topic numbers are sequential. No image assets were supplied. Source molar concentration unit typo corrected to mol m⁻³; Faraday mass formula expressed from source laws.",
+      "Uses the latest single-heading design configuration; actual renderer output has not been tested."
+    ]
+  }
+}
