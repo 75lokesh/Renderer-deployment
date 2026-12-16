@@ -4,6 +4,10 @@
 
 Open `index.html` in a browser to read the included electrochemistry chapter directly. Use **Open JSON** to display another compatible quick-notes JSON file. The reader runs locally and does not upload the file. The sidebar links jump to topics.
 
+The reader also accepts book JSON files with a `notes` array, such as `geography.json`. It displays each chapter's summary, sections, key points, examples, analogies, key concepts, connections, practice suggestions and references. The sidebar links to each chapter. The same format is supported by the desktop PDF app and command-line PDF renderer.
+
+Mathematics notes in this book format can contain inline `$...$` or `\(...\)` and display `$$...$$` or `\[...\]` LaTeX. The browser renders these using the bundled KaTeX assets without a network connection. The PDF renderer currently prints the source notation as text.
+
 For Render deployment, push this project to a Git repository and create a Blueprint in Render using that repository. `render.yaml` builds a static site containing only the browser reader and its assets.
 
 ## PDF renderer

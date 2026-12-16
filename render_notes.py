@@ -40,6 +40,13 @@ def rich(value, font='Kalam'):
 
 def main(source, destination):
     data = json.loads(Path(source).read_text(encoding='utf-8'))
+    if not isinstance(data, dict):
+        raise ValueError('The notes file must contain a JSON object.')
+    is_book = isinstance(data.get('notes'), list)
+    if is_book and (not data['notes'] or any(not isinstance(ch, dict) or not isinstance(ch.get('note_sections'), list) for ch in data['notes'])):
+        raise ValueError('Each chapter needs a note_sections array.')
+    if not is_book and not isinstance(data.get('topics'), list):
+        raise ValueError('The file needs a topics or notes list.')
     design = data.get('design', {})
     c = lambda key, default: colors.HexColor(design.get(key, default))
     ink = c('text_color', '#2F2D38')
@@ -61,14 +68,14 @@ def main(source, destination):
     }
     doc = BaseDocTemplate(str(destination), pagesize=(width, height), leftMargin=margin,
                           rightMargin=margin, topMargin=14*mm, bottomMargin=19*mm,
-                          title=data.get('chapter_heading', {}).get('title', 'Quick Notes'))
+                          title=data.get('pdf_name') or data.get('chapter_heading', {}).get('title', 'Quick Notes'))
     def background(canvas, document):
         canvas.saveState()
         canvas.setFillColor(page_bg)
         canvas.rect(0, 0, width, height, fill=1, stroke=0)
         canvas.setFont('KalamBold', 8)
         canvas.setFillColor(c('secondary_text_color', '#6E6A78'))
-        canvas.drawString(margin, 10*mm, data.get('chapter_heading', {}).get('title', '').upper())
+        canvas.drawString(margin, 10*mm, (data.get('pdf_name') or data.get('chapter_heading', {}).get('title', '')).upper())
         canvas.drawRightString(width-margin, 10*mm, str(document.page))
         canvas.restoreState()
     frame = Frame(margin, 19*mm, content_width, height-33*mm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -80,6 +87,38 @@ def main(source, destination):
             ('TOPPADDING', (0,0), (-1,-1), 8), ('BOTTOMPADDING', (0,0), (-1,-1), 8),
             ('ROUNDEDCORNERS', [11,11,11,11])]))
         return table
+    if is_book:
+        story = []
+        def clean(value):
+            return str(value or '').replace('**', '')
+        def add_list(label, values):
+            if not isinstance(values, list) or not values:
+                return
+            story.append(Paragraph(rich(label, 'KalamBold'), styles['label']))
+            for value in values:
+                text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+                story.append(Paragraph('&#8226; ' + rich(clean(text)), styles['detail']))
+                story.append(Spacer(1, 3))
+            story.append(Spacer(1, 6))
+        for chapter in data['notes']:
+            name = chapter.get('topic') or chapter.get('title') or 'Chapter'
+            story.extend([card([Paragraph(rich(name, 'KalamBold'), styles['bannerlabel']),
+                                Paragraph(rich(chapter.get('title') or name, 'KalamBold'), styles['title'])], primary, 16), Spacer(1, 12)])
+            if chapter.get('summary'):
+                story.extend([Paragraph(rich(clean(chapter['summary'])), styles['body']), Spacer(1, 12)])
+            for index, section in enumerate(chapter['note_sections'], 1):
+                title = Paragraph(f'<font color="{teal.hexval()}">{index}</font>  {rich(section.get("title", "Untitled topic"), "KalamBold")}', styles['topic'])
+                story.append(title)
+                if section.get('content'):
+                    story.extend([Paragraph(rich(clean(section['content'])), styles['body']), Spacer(1, 6)])
+                for key, label in [('key_points', 'KEY POINTS'), ('examples', 'EXAMPLES'), ('analogies', 'ANALOGIES')]:
+                    add_list(label, section.get(key))
+                story.append(Spacer(1, 7))
+            for key, label in [('key_concepts', 'KEY CONCEPTS'), ('connections_to_prior_learning', 'CONNECTIONS TO PRIOR LEARNING'), ('visual_elements', 'VISUAL ELEMENTS'), ('practice_suggestions', 'PRACTICE SUGGESTIONS'), ('source_references', 'SOURCE REFERENCES')]:
+                add_list(label, chapter.get(key))
+            story.append(Spacer(1, 18))
+        doc.build(story)
+        return
     heading = data.get('chapter_heading', {})
     story = [card([Paragraph(rich(heading.get('label', 'QUICK NOTES'), 'KalamBold'), styles['bannerlabel']),
                    Paragraph(rich(heading.get('title', ''), 'KalamBold'), styles['title'])], primary, 16), Spacer(1, 12)]

@@ -9,7 +9,86 @@ function element(tag, className, text) {
   return node;
 }
 
+// Notes sometimes contain Markdown bold; construct nodes instead of inserting HTML.
+function richText(node, value) {
+  String(value ?? '').split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+    if (part.startsWith('**') && part.endsWith('**')) node.append(element('strong', '', part.slice(2, -2)));
+    else node.append(document.createTextNode(part));
+  });
+  return node;
+}
+
+function renderMath(node) {
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(node, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false,
+    trust: false,
+    strict: 'warn'
+  });
+}
+
+function renderBook(data) {
+  if (!data.notes.length || data.notes.some(chapter => !chapter || !Array.isArray(chapter.note_sections))) {
+    throw new Error('Each chapter needs a note_sections array.');
+  }
+  const title = data.pdf_name || 'Study Notes';
+  const article = document.createDocumentFragment();
+  const navigation = document.createDocumentFragment();
+  const meta = element('div', 'paper-meta');
+  meta.append(element('span', '', title.toUpperCase()), element('span', '', 'QUICK NOTES · REVISION'));
+  article.append(meta);
+  data.notes.forEach((chapter, index) => {
+    const id = `chapter-${index + 1}`;
+    const chapterName = chapter.topic || chapter.title || `Chapter ${index + 1}`;
+    const link = element('a'); link.href = `#${id}`;
+    link.append(element('span', '', String(index + 1).padStart(2, '0')), document.createTextNode(chapterName));
+    navigation.append(link);
+    const container = element('section', 'book-chapter'); container.id = id;
+    const banner = element('div', 'banner');
+    banner.append(element('div', 'banner-label', chapterName), element('h2', '', chapter.title || chapterName));
+    container.append(banner);
+    if (chapter.summary) container.append(richText(element('p', 'intro'), chapter.summary));
+    const list = (parent, label, values) => {
+      if (!Array.isArray(values) || !values.length) return;
+      const box = element('div', 'formula-card');
+      box.append(element('div', 'formula-label', label));
+      const items = element('ul', 'notes-list');
+      values.forEach(value => items.append(richText(element('li'), typeof value === 'string' ? value : JSON.stringify(value))));
+      box.append(items); parent.append(box);
+    };
+    chapter.note_sections.forEach((section, sectionIndex) => {
+      const topic = element('section', 'topic');
+      const heading = element('h3'); heading.append(element('span', '', String(sectionIndex + 1)), document.createTextNode(section.title || 'Untitled topic'));
+      topic.append(heading);
+      if (section.content) topic.append(richText(element('p', 'concept'), section.content));
+      list(topic, 'KEY POINTS', section.key_points);
+      list(topic, 'EXAMPLES', section.examples);
+      list(topic, 'ANALOGIES', section.analogies);
+      container.append(topic);
+    });
+    list(container, 'KEY CONCEPTS', chapter.key_concepts);
+    list(container, 'CONNECTIONS TO PRIOR LEARNING', chapter.connections_to_prior_learning);
+    list(container, 'VISUAL ELEMENTS', chapter.visual_elements);
+    list(container, 'PRACTICE SUGGESTIONS', chapter.practice_suggestions);
+    list(container, 'SOURCE REFERENCES', chapter.source_references);
+    article.append(container);
+  });
+  notes.replaceChildren(article); contents.replaceChildren(navigation);
+  renderMath(notes);
+  document.querySelector('#sidebar-title').textContent = title;
+  document.querySelector('#topic-count').textContent = data.notes.length;
+  document.title = `${title} · Quick Notes`;
+  errorBox.hidden = true;
+}
+
 function render(data) {
+  if (data && Array.isArray(data.notes)) return renderBook(data);
   if (!data || typeof data !== 'object' || !Array.isArray(data.topics)) throw new Error('This file needs a topics array.');
   if (data.topics.some(topic => !topic || typeof topic !== 'object' || (topic.formulas != null && !Array.isArray(topic.formulas)))) throw new Error('Each topic must be an object with a formulas array.');
   const title = data.chapter_heading?.title || data.metadata?.chapter_name || 'Quick Notes';

@@ -97,6 +97,13 @@ class NotesApp(tk.Tk):
         try:
             with open(self.source.get(), encoding='utf-8') as file:
                 data = json.load(file)
+            if isinstance(data.get('notes'), list):
+                chapters = data['notes']
+                if not chapters or any(not isinstance(ch, dict) or not isinstance(ch.get('note_sections'), list) for ch in chapters):
+                    raise ValueError('Each chapter needs a note_sections list.')
+                count = sum(len(ch['note_sections']) for ch in chapters)
+                self.summary.set(f"{data.get('pdf_name') or 'Study notes'}   •   {len(chapters)} chapters   •   {count} sections")
+                return True
             topics = data.get('topics')
             if not isinstance(topics, list):
                 raise ValueError('The file needs a topics list.')
