@@ -9,10 +9,40 @@ function element(tag, className, text) {
   return node;
 }
 
-// Notes sometimes contain Markdown bold; construct nodes instead of inserting HTML.
+// The source also uses backticks around plain-text maths such as e^(tan^-1 x).
+function shorthandMath(value) {
+  let result = value.replace(/\b(sin|cos|tan|sec|csc|cot|log|lim)\b/g, '\\$1')
+    .replace(/∫/g, '\\int ')
+    .replace(/\^(-\d+)/g, '^{$1}');
+  // Keep a parenthesized exponent together, including nested parentheses.
+  for (let i = 0; i < result.length - 1; i++) {
+    if (result[i] !== '^' || result[i + 1] !== '(') continue;
+    let depth = 0, end = i + 1;
+    for (; end < result.length; end++) {
+      if (result[end] === '(') depth++;
+      if (result[end] === ')' && --depth === 0) break;
+    }
+    if (depth === 0 && end < result.length) {
+      result = result.slice(0, i + 1) + '{' + result.slice(i + 1, end + 1) + '}' + result.slice(end + 1);
+      i = end + 2;
+    }
+  }
+  return result;
+}
+
+// Construct nodes rather than interpreting source text as HTML.
 function richText(node, value) {
-  String(value ?? '').split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+  String(value ?? '').split(/(\*\*[^*]+\*\*|`[^`\n]+`)/g).forEach(part => {
     if (part.startsWith('**') && part.endsWith('**')) node.append(element('strong', '', part.slice(2, -2)));
+    else if (part.startsWith('`') && part.endsWith('`')) {
+      const expression = part.slice(1, -1);
+      const span = element('span', 'inline-shorthand');
+      try {
+        if (typeof katex === 'undefined') throw new Error('Math renderer unavailable');
+        katex.render(shorthandMath(expression), span, {throwOnError: true, trust: false, strict: 'ignore'});
+      } catch (_) { span.textContent = expression; }
+      node.append(span);
+    }
     else node.append(document.createTextNode(part));
   });
   return node;
