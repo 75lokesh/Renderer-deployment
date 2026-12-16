@@ -150,7 +150,16 @@ function render(data) {
       topic.formulas.forEach(formula => {
         if (!formula || typeof formula !== 'object') return;
         const item = element('div', 'formula-item');
-        const expression = element('div', 'formula', formula.plain_text || formula.latex || '');
+        const expression = element('div', 'formula');
+        const source = String(formula.latex || '').trim();
+        if (source && typeof katex !== 'undefined') {
+          const tex = source.replace(/^\$\$([\s\S]*)\$\$$/, '$1').replace(/^\$([\s\S]*)\$$/, '$1')
+            .replace(/^\\\[([\s\S]*)\\\]$/, '$1').replace(/^\\\(([\s\S]*)\\\)$/, '$1');
+          try { katex.render(tex, expression, {throwOnError: true, trust: false, strict: 'ignore'}); }
+          catch (_) { expression.textContent = formula.plain_text || source; }
+        } else {
+          expression.textContent = formula.plain_text || source;
+        }
         expression.style.color = color(design.formula_colors?.[formula.color], '#1756a3');
         item.append(expression);
         if (formula.description) item.append(element('div', 'formula-detail', formula.description));
