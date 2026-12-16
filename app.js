@@ -1,6 +1,36 @@
 const notes = document.querySelector('#notes');
 const contents = document.querySelector('#contents');
 const errorBox = document.querySelector('#error');
+let currentNotes = null;
+let imageFiles = [];
+
+function imageForPath(path) {
+  if (typeof path !== 'string') return null;
+  const wanted = path.replace(/\\/g, '/').replace(/^\.\//, '');
+  if (!wanted || wanted.startsWith('/') || /^[a-z]+:/i.test(wanted) || wanted.split('/').includes('..')) return null;
+  const matches = imageFiles.filter(item => item.path === wanted || item.path.endsWith('/' + wanted));
+  return matches.length === 1 ? matches[0].url : null;
+}
+
+function renderImages(parent, images, background) {
+  if (!Array.isArray(images)) return;
+  images.forEach(image => {
+    if (!image || typeof image !== 'object') return;
+    const figure = element('figure', 'diagram');
+    if (background) figure.style.backgroundColor = background;
+    const caption = image.caption || 'Diagram';
+    const url = imageForPath(image.path);
+    if (url) {
+      const img = element('img'); img.src = url; img.alt = caption; img.loading = 'lazy';
+      img.addEventListener('error', () => { img.replaceWith(element('p', 'diagram-missing', 'Could not display this image.')); });
+      figure.append(img);
+    } else {
+      figure.append(element('p', 'diagram-missing', 'Image unavailable. Select the folder containing ' + (image.path || 'this image') + '.'));
+    }
+    figure.append(element('figcaption', '', caption));
+    parent.append(figure);
+  });
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -168,6 +198,7 @@ function render(data) {
       });
       section.append(card);
     }
+    renderImages(section, topic.images, color(design.diagram_background, '#ffffff'));
     article.append(section);
   });
   notes.replaceChildren(article); contents.replaceChildren(navigation);
@@ -180,10 +211,22 @@ function render(data) {
 document.querySelector('#file-input').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
-  try { render(JSON.parse(await file.text())); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  try { const data = JSON.parse(await file.text()); render(data); currentNotes = data; window.scrollTo({top: 0, behavior: 'smooth'}); }
   catch (error) { errorBox.textContent = `Could not open this notes file: ${error.message}`; errorBox.hidden = false; }
   event.target.value = '';
 });
 
-try { render(window.ELECTROCHEMISTRY_NOTES); }
+document.querySelector('#image-folder-input').addEventListener('change', event => {
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+  imageFiles.forEach(item => URL.revokeObjectURL(item.url));
+  imageFiles = files.filter(file => /\.(svg|png|jpe?g|webp|gif)$/i.test(file.name)).map(file => ({
+    path: (file.webkitRelativePath || file.name).replace(/\\/g, '/'),
+    url: URL.createObjectURL(file)
+  }));
+  if (currentNotes) render(currentNotes);
+  event.target.value = '';
+});
+
+try { render(window.ELECTROCHEMISTRY_NOTES); currentNotes = window.ELECTROCHEMISTRY_NOTES; }
 catch (error) { errorBox.textContent = `Could not load notes: ${error.message}`; errorBox.hidden = false; }
