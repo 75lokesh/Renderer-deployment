@@ -19,13 +19,14 @@ function renderImages(parent, images, background) {
     const figure = element('figure', 'diagram');
     if (background) figure.style.backgroundColor = background;
     const caption = image.caption || 'Diagram';
-    const url = imageForPath(image.path);
+    const embedded = typeof image.src === 'string' && /^data:image\/(?:svg\+xml|png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+$/i.test(image.src) ? image.src : null;
+    const url = embedded || imageForPath(image.path);
     if (url) {
       const img = element('img'); img.src = url; img.alt = caption; img.loading = 'lazy';
       img.addEventListener('error', () => { img.replaceWith(element('p', 'diagram-missing', 'Could not display this image.')); });
       figure.append(img);
     } else {
-      figure.append(element('p', 'diagram-missing', 'Image unavailable. Select the folder containing ' + (image.path || 'this image') + '.'));
+      figure.append(element('p', 'diagram-missing', image.path ? 'Image unavailable. Select the folder containing ' + image.path + '.' : 'Image unavailable or unsupported.'));
     }
     figure.append(element('figcaption', '', caption));
     parent.append(figure);
