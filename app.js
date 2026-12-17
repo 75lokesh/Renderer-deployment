@@ -7,11 +7,9 @@ const chapterPicker = document.querySelector('#chapter-picker');
 const chapterPickerLabel = document.querySelector('#chapter-picker-label');
 const libraryPicker = document.querySelector('#library-picker');
 
-libraryPicker.addEventListener('change', async () => {
+libraryPicker.addEventListener('change', () => {
   try {
-    const response = libraryPicker.value === 'mathematics' ? await fetch('maths_verified_inline_svg.json') : null;
-    if (response && !response.ok) throw new Error('Could not load mathematics notes.');
-    openNotes(response ? await response.json() : window.ELECTROCHEMISTRY_NOTES);
+    openNotes(libraryPicker.value === 'mathematics' ? window.MATHEMATICS_NOTES : window.ELECTROCHEMISTRY_NOTES);
     window.scrollTo({top: 0});
   } catch (error) {
     errorBox.textContent = `Could not load notes: ${error.message}`;
