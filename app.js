@@ -3,6 +3,34 @@ const contents = document.querySelector('#contents');
 const errorBox = document.querySelector('#error');
 let currentNotes = null;
 let imageFiles = [];
+const chapterPicker = document.querySelector('#chapter-picker');
+const chapterPickerLabel = document.querySelector('#chapter-picker-label');
+
+function openNotes(data) {
+  if (!Array.isArray(data?.chapters)) {
+    render(data);
+    chapterPickerLabel.hidden = true;
+    currentNotes = data;
+    return;
+  }
+  if (!data.chapters.length || data.chapters.some(chapter => !chapter || !Array.isArray(chapter.topics))) {
+    throw new Error('Each chapter needs a topics array.');
+  }
+  render(data.chapters[0]);
+  chapterPicker.replaceChildren();
+  data.chapters.forEach((chapter, index) => {
+    const option = element('option', '', chapter.chapter_heading?.title || chapter.metadata?.chapter_name || `Chapter ${index + 1}`);
+    option.value = String(index);
+    chapterPicker.append(option);
+  });
+  chapterPickerLabel.hidden = data.chapters.length < 2;
+  currentNotes = data.chapters[0];
+  chapterPicker.onchange = () => {
+    currentNotes = data.chapters[Number(chapterPicker.value)];
+    render(currentNotes);
+    window.scrollTo({top: 0});
+  };
+}
 
 function imageForPath(path) {
   if (typeof path !== 'string') return null;
@@ -174,6 +202,7 @@ function render(data) {
     const section = element('section', 'topic'); section.id = id;
     const heading = element('h3'); heading.append(element('span', '', number), document.createTextNode(name)); section.append(heading);
     if (topic.concept) section.append(element('p', 'concept', topic.concept));
+    if (topic.example) section.append(element('p', 'concept', `Example: ${topic.example}`));
     if (topic.formulas?.length) {
       const card = element('div', 'formula-card');
       card.style.backgroundColor = color(design.formula_background, '#e5eefb');
@@ -212,7 +241,7 @@ function render(data) {
 document.querySelector('#file-input').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
-  try { const data = JSON.parse(await file.text()); render(data); currentNotes = data; window.scrollTo({top: 0, behavior: 'smooth'}); }
+  try { const data = JSON.parse(await file.text()); openNotes(data); window.scrollTo({top: 0, behavior: 'smooth'}); }
   catch (error) { errorBox.textContent = `Could not open this notes file: ${error.message}`; errorBox.hidden = false; }
   event.target.value = '';
 });
