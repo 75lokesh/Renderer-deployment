@@ -48,7 +48,9 @@ function renderImages(parent, images, background) {
     if (background) figure.style.backgroundColor = background;
     const caption = image.caption || 'Diagram';
     const embedded = typeof image.src === 'string' && /^data:image\/(?:svg\+xml|png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+$/i.test(image.src) ? image.src : null;
-    const url = embedded || imageForPath(image.path);
+    const svg = typeof image.svg === 'string' && /^\s*<svg[\s>]/i.test(image.svg)
+      ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image.svg) : null;
+    const url = embedded || svg || imageForPath(image.path);
     if (url) {
       const img = element('img'); img.src = url; img.alt = caption; img.loading = 'lazy';
       img.addEventListener('error', () => { img.replaceWith(element('p', 'diagram-missing', 'Could not display this image.')); });
@@ -190,7 +192,10 @@ function renderBook(data) {
     });
     list(container, 'KEY CONCEPTS', chapter.key_concepts);
     list(container, 'CONNECTIONS TO PRIOR LEARNING', chapter.connections_to_prior_learning);
-    list(container, 'VISUAL ELEMENTS', chapter.visual_elements);
+    const visuals = Array.isArray(chapter.visual_elements) ? chapter.visual_elements : [];
+    const diagrams = visuals.filter(value => value && typeof value === 'object' && (value.svg || value.src || value.path));
+    renderImages(container, diagrams, '#ffffff');
+    list(container, 'VISUAL ELEMENTS', visuals.filter(value => !diagrams.includes(value)));
     list(container, 'PRACTICE SUGGESTIONS', chapter.practice_suggestions);
     list(container, 'SOURCE REFERENCES', chapter.source_references);
     article.append(container);
