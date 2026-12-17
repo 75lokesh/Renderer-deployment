@@ -9,7 +9,8 @@ const libraryPicker = document.querySelector('#library-picker');
 
 libraryPicker.addEventListener('change', () => {
   try {
-    openNotes(libraryPicker.value === 'mathematics' ? window.MATHEMATICS_NOTES : window.ELECTROCHEMISTRY_NOTES);
+    const library = {mathematics: window.MATHEMATICS_NOTES, geography: window.GEOGRAPHY_NOTES, electrochemistry: window.ELECTROCHEMISTRY_NOTES};
+    openNotes(library[libraryPicker.value]);
     window.scrollTo({top: 0});
   } catch (error) {
     errorBox.textContent = `Could not load notes: ${error.message}`;
@@ -57,7 +58,7 @@ function renderImages(parent, images, background) {
     if (!image || typeof image !== 'object') return;
     const figure = element('figure', 'diagram');
     if (background) figure.style.backgroundColor = background;
-    const caption = image.caption || 'Diagram';
+    const caption = image.caption || image.title || 'Diagram';
     const embedded = typeof image.src === 'string' && /^data:image\/(?:svg\+xml|png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+$/i.test(image.src) ? image.src : null;
     const svg = typeof image.svg === 'string' && /^\s*<svg[\s>]/i.test(image.svg)
       ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image.svg) : null;
