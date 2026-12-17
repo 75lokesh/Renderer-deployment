@@ -102,7 +102,34 @@ function richText(node, value) {
       } catch (_) { span.textContent = expression; }
       node.append(span);
     }
-    else node.append(document.createTextNode(part));
+    else part.split(/(^[ \t]*[•·∙●](?=\s|$))/gm).forEach(piece => {
+      const bullet = piece.match(/^([ \t]*)([•·∙●])$/);
+      if (bullet) node.append(document.createTextNode(bullet[1]), element('span', 'inline-bullet', bullet[2]));
+      else node.append(document.createTextNode(piece));
+    });
+  });
+  return node;
+}
+
+function renderPoint(value) {
+  const node = element('li');
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  const heading = text.match(/^([A-Z][A-Za-z0-9 ()\-/]{1,58}):(?=\s)/);
+  if (heading) {
+    node.append(element('strong', '', `${heading[1]}:`));
+    richText(node, text.slice(heading[0].length));
+  } else richText(node, text);
+  return node;
+}
+
+function richParagraph(node, value) {
+  String(value ?? '').split('\n').forEach((line, index) => {
+    if (index) node.append(document.createTextNode('\n'));
+    const label = line.match(/^(\s*)(Definition\s+\d+(?:\s*\([^)]+\))?\s*:)/i);
+    if (label) {
+      node.append(document.createTextNode(label[1]), element('strong', '', label[2]));
+      richText(node, line.slice(label[0].length));
+    } else richText(node, line);
   });
   return node;
 }
@@ -148,14 +175,14 @@ function renderBook(data) {
       const box = element('div', 'formula-card');
       box.append(element('div', 'formula-label', label));
       const items = element('ul', 'notes-list');
-      values.forEach(value => items.append(richText(element('li'), typeof value === 'string' ? value : JSON.stringify(value))));
+      values.forEach(value => items.append(renderPoint(value)));
       box.append(items); parent.append(box);
     };
     chapter.note_sections.forEach((section, sectionIndex) => {
       const topic = element('section', 'topic');
       const heading = element('h3'); heading.append(element('span', '', String(sectionIndex + 1)), document.createTextNode(section.title || 'Untitled topic'));
       topic.append(heading);
-      if (section.content) topic.append(richText(element('p', 'concept'), section.content));
+      if (section.content) topic.append(richParagraph(element('p', 'concept'), section.content));
       list(topic, 'KEY POINTS', section.key_points);
       list(topic, 'EXAMPLES', section.examples);
       list(topic, 'ANALOGIES', section.analogies);
@@ -201,7 +228,7 @@ function render(data) {
     link.append(element('span', '', number.padStart(2, '0')), document.createTextNode(name)); navigation.append(link);
     const section = element('section', 'topic'); section.id = id;
     const heading = element('h3'); heading.append(element('span', '', number), document.createTextNode(name)); section.append(heading);
-    if (topic.concept) section.append(element('p', 'concept', topic.concept));
+    if (topic.concept) section.append(richText(element('p', 'concept'), topic.concept));
     if (topic.example) section.append(element('p', 'concept', `Example: ${topic.example}`));
     if (topic.formulas?.length) {
       const card = element('div', 'formula-card');
