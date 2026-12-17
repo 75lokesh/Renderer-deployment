@@ -5,6 +5,19 @@ let currentNotes = null;
 let imageFiles = [];
 const chapterPicker = document.querySelector('#chapter-picker');
 const chapterPickerLabel = document.querySelector('#chapter-picker-label');
+const libraryPicker = document.querySelector('#library-picker');
+
+libraryPicker.addEventListener('change', async () => {
+  try {
+    const response = libraryPicker.value === 'mathematics' ? await fetch('maths_verified_inline_svg.json') : null;
+    if (response && !response.ok) throw new Error('Could not load mathematics notes.');
+    openNotes(response ? await response.json() : window.ELECTROCHEMISTRY_NOTES);
+    window.scrollTo({top: 0});
+  } catch (error) {
+    errorBox.textContent = `Could not load notes: ${error.message}`;
+    errorBox.hidden = false;
+  }
+});
 
 function openNotes(data) {
   if (!Array.isArray(data?.chapters)) {
@@ -185,6 +198,7 @@ function renderBook(data) {
       const heading = element('h3'); heading.append(element('span', '', String(sectionIndex + 1)), document.createTextNode(section.title || 'Untitled topic'));
       topic.append(heading);
       if (section.content) topic.append(richParagraph(element('p', 'concept'), section.content));
+      if (section.image && typeof section.image === 'object') renderImages(topic, [section.image], '#ffffff');
       list(topic, 'KEY POINTS', section.key_points);
       list(topic, 'EXAMPLES', section.examples);
       list(topic, 'ANALOGIES', section.analogies);
